@@ -1,0 +1,29 @@
+{
+  "name": "zinflate",
+  "version": "1.0.0",
+  "description": "Synchronous streaming zlib decompression for Node.js and Bun, written in Zig",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "type": "commonjs",
+  "license": "MIT",
+  "author": "salahgroup",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/salahgroup/zinflate.git"
+  },
+  "homepage": "https://github.com/salahgroup/zinflate#readme",
+  "bugs": "https://github.com/salahgroup/zinflate/issues",
+  "keywords": ["zlib", "inflate", "zlib-stream", "zig", "napi", "bun", "discord", "websocket"],
+  "os": ["linux", "darwin"],
+  "cpu": ["x64", "arm64"],
+  "engines": {
+    "node": ">=18"
+  },
+  "files": ["index.js", "index.d.ts", "prebuilds"],
+  "scripts": {
+    "build": "zig build --prefix prebuilds",
+    "test": "node --test test/inflate.test.js",
+    "fuzz": "node test/corpus.js corpus.bin && zig build guard -- corpus.bin 1 40000",
+    "bench": "node bench/index.js"
+  }
+}
