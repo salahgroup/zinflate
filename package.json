@@ -1,6 +1,6 @@
 {
   "name": "zinflate",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Synchronous streaming zlib decompression for Node.js and Bun, written in Zig",
   "main": "index.js",
   "types": "index.d.ts",
