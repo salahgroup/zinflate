@@ -21,11 +21,15 @@ export interface InflateSyncOptions {
 export function inflateSync(data: Uint8Array | ArrayBuffer | readonly number[], options: InflateSyncOptions & { to: 'string' }): string;
 export function inflateSync(data: Uint8Array | ArrayBuffer | readonly number[], options?: InflateSyncOptions): Buffer;
 
-export const Z_NO_FLUSH: 0;
-export const Z_SYNC_FLUSH: 2;
-export const Z_FINISH: 4;
-export const Z_OK: 0;
-export const Z_STREAM_END: 1;
-export const Z_STREAM_ERROR: -2;
-export const Z_DATA_ERROR: -3;
-export const Z_BUF_ERROR: -5;
+export const Z_NO_FLUSH: number;
+export const Z_SYNC_FLUSH: number;
+export const Z_FINISH: number;
+export const Z_OK: number;
+export const Z_STREAM_END: number;
+export const Z_NEED_DICT: number;
+export const Z_ERRNO: number;
+export const Z_STREAM_ERROR: number;
+export const Z_DATA_ERROR: number;
+export const Z_MEM_ERROR: number;
+export const Z_BUF_ERROR: number;
+export const Z_VERSION_ERROR: number;

@@ -7,9 +7,13 @@ const Z_SYNC_FLUSH = 2;
 const Z_FINISH = 4;
 const Z_OK = 0;
 const Z_STREAM_END = 1;
+const Z_NEED_DICT = 2;
+const Z_ERRNO = -1;
 const Z_STREAM_ERROR = -2;
 const Z_DATA_ERROR = -3;
+const Z_MEM_ERROR = -4;
 const Z_BUF_ERROR = -5;
+const Z_VERSION_ERROR = -6;
 
 const HISTORY = 32768;
 const MARGIN = 1024;
@@ -165,4 +169,4 @@ function failure(errno, message) {
   return Object.assign(new Error(message), { errno, code: errno === Z_DATA_ERROR ? 'Z_DATA_ERROR' : 'Z_BUF_ERROR' });
 }
 
-module.exports = { Inflate, inflateSync, Z_NO_FLUSH, Z_SYNC_FLUSH, Z_FINISH, Z_OK, Z_STREAM_END, Z_STREAM_ERROR, Z_DATA_ERROR, Z_BUF_ERROR };
+module.exports = { Inflate, inflateSync, Z_NO_FLUSH, Z_SYNC_FLUSH, Z_FINISH, Z_OK, Z_STREAM_END, Z_NEED_DICT, Z_ERRNO, Z_STREAM_ERROR, Z_DATA_ERROR, Z_MEM_ERROR, Z_BUF_ERROR, Z_VERSION_ERROR };

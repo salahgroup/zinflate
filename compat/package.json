@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "discordjs-ws-1": "npm:@discordjs/ws@^1.2.3",
+    "discordjs-ws-2": "npm:@discordjs/ws@^2.0.2",
+    "ws": "^8.23.0",
+    "zlib-sync": "file:.."
+  },
+  "overrides": {
+    "zlib-sync": "file:.."
+  }
+}

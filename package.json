@@ -1,6 +1,6 @@
 {
   "name": "zinflate",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Synchronous streaming zlib decompression for Node.js and Bun, written in Zig",
   "main": "index.js",
   "types": "index.d.ts",
@@ -24,6 +24,7 @@
     "build": "zig build --prefix prebuilds",
     "test": "node --test test/inflate.test.js",
     "fuzz": "node test/corpus.js corpus.bin && zig build guard -- corpus.bin 1 40000",
-    "bench": "node bench/index.js"
+    "bench": "node bench/index.js",
+    "compat": "node --test compat/ws.test.mjs"
   }
 }

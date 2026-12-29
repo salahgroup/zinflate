@@ -87,6 +87,14 @@ const text = inflateSync(data, { to: 'string' });
 
 `push`, `result`, `err`, `msg`, `chunkSize` and `to: 'string'` work the same way for this use. Other `zlib-sync` options are ignored.
 
+### With discord.js
+
+discord.js and `@discordjs/ws` load `zlib-sync` by name. Install zinflate under that name, with no change to your code:
+
+```sh
+npm install zlib-sync@npm:zinflate
+```
+
 ## API
 
 ### `new Inflate(options)`
@@ -237,6 +245,7 @@ Building needs [Zig 0.17.1](https://ziglang.org/download/). Testing does not.
 | `npm run build` | Build the four binaries into `prebuilds/` |
 | `npm run fuzz` | Test the decoding loop between forbidden memory pages (Linux) |
 | `npm run bench` | Run the benchmark |
+| `npm run compat` | Run `@discordjs/ws` on zinflate, after `npm install` in `compat/` |
 
 Bug reports and pull requests are welcome.
 
