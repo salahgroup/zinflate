@@ -14,7 +14,7 @@
   "homepage": "https://github.com/salahgroup/zinflate#readme",
   "bugs": "https://github.com/salahgroup/zinflate/issues",
   "keywords": ["zlib", "inflate", "zlib-stream", "zig", "napi", "bun", "discord", "websocket"],
-  "os": ["linux", "darwin"],
+  "os": ["linux", "darwin", "win32"],
   "cpu": ["x64", "arm64"],
   "engines": {
     "node": ">=18"

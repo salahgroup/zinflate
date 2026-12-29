@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-0a8f6e)](https://github.com/salahgroup/zinflate/blob/main/LICENSE)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-0-0a8f6e)
 ![TypeScript types included](https://img.shields.io/badge/types-included-3178c6)
-![Linux and macOS](https://img.shields.io/badge/platform-Linux%20%7C%20macOS-475569)
+![Linux, macOS and Windows](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-475569)
 
 [Install](#install) · [Quick start](#quick-start) · [API](#api) · [Performance](#performance) · [Security](#security)
 
@@ -47,7 +47,7 @@ Requires Node.js 18 or later, or Bun.
 |---|---|---|
 | Linux | Tested with Node.js 18, 24, 26 and Bun 1.4 | Tested with Node.js 18 and 24 |
 | macOS | Tested with Node.js 18 and 24 | Tested with Node.js 18 and 24 |
-| Windows | Not supported | Not supported |
+| Windows | Built, not tested yet | Built, not tested yet |
 
 Alpine Linux is tested on x64.
 
@@ -230,7 +230,7 @@ npm run bench
 - **Bounds checks stay on** in the released binaries, except in the main decoding loop, which checks the input, the output and the distance itself on every turn.
 - **That loop is tested between forbidden memory pages**, where reading or writing one byte too far crashes the process: `npm run fuzz`, on Linux with Zig.
 - **Output is limited** by `maxOutputLength`, so a small packet cannot fill the memory. Lower it if you know the size of your messages.
-- **Tested against zlib** on damaged streams: what zlib accepts gives the same bytes, and what it refuses is refused.
+- **Tested against zlib** on damaged streams: what zlib accepts gives the same bytes, and what it refuses is refused. One exception: zinflate always allows the full 32 KiB window, even when the header declares a smaller one.
 - **The Adler-32 checksum is verified** at the end of a stream. A stream that never ends, like the Discord gateway, has none to verify.
 
 Please report vulnerabilities [privately](https://github.com/salahgroup/zinflate/security/advisories/new), not in a public issue.
@@ -242,7 +242,7 @@ Building needs [Zig 0.17.1](https://ziglang.org/download/). Testing does not.
 | Command | |
 |---|---|
 | `npm test` | Run the tests |
-| `npm run build` | Build the four binaries into `prebuilds/` |
+| `npm run build` | Build the six binaries into `prebuilds/` |
 | `npm run fuzz` | Test the decoding loop between forbidden memory pages (Linux) |
 | `npm run bench` | Run the benchmark |
 | `npm run compat` | Run `@discordjs/ws` on zinflate, after `npm install` in `compat/` |

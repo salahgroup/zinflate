@@ -2,6 +2,8 @@
 
 const native = require(`./prebuilds/${process.platform}-${process.arch}.node`);
 
+if (!native.stateSize) throw new Error('this program does not provide the Node-API functions that zinflate needs');
+
 const Z_NO_FLUSH = 0;
 const Z_SYNC_FLUSH = 2;
 const Z_FINISH = 4;

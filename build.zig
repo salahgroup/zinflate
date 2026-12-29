@@ -5,6 +5,8 @@ const platforms = [_]struct { name: []const u8, query: std.Target.Query }{
     .{ .name = "linux-arm64", .query = .{ .cpu_arch = .aarch64, .os_tag = .linux, .abi = .none } },
     .{ .name = "darwin-x64", .query = .{ .cpu_arch = .x86_64, .os_tag = .macos } },
     .{ .name = "darwin-arm64", .query = .{ .cpu_arch = .aarch64, .os_tag = .macos } },
+    .{ .name = "win32-x64", .query = .{ .cpu_arch = .x86_64, .os_tag = .windows } },
+    .{ .name = "win32-arm64", .query = .{ .cpu_arch = .aarch64, .os_tag = .windows } },
 };
 
 pub fn build(b: *std.Build) void {
