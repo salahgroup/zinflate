@@ -45,11 +45,11 @@ Requires Node.js 18 or later, or Bun.
 
 | Platform | x64 | arm64 |
 |---|---|---|
-| Linux | Tested with Node.js 26 and Bun 1.4 | Built, not tested yet |
-| macOS | Built, not tested yet | Built, not tested yet |
+| Linux | Tested with Node.js 18, 24, 26 and Bun 1.4 | Tested with Node.js 18 and 24 |
+| macOS | Tested with Node.js 18 and 24 | Tested with Node.js 18 and 24 |
 | Windows | Not supported | Not supported |
 
-If you run zinflate on a platform marked "not tested yet", please [open an issue](https://github.com/salahgroup/zinflate/issues) to say how it went.
+Alpine Linux is tested on x64.
 
 ## Quick start
 
